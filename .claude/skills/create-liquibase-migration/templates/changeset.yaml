@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: YYYYMMDD-HHmm-<module>-<short-description>
+      author: claude
+      changes:
+        - addColumn:
+            schemaName: <module>
+            tableName: <table>
+            columns:
+              - column: { name: <column>, type: timestamptz }
+      rollback:
+        - dropColumn: { schemaName: <module>, tableName: <table>, columnName: <column> }
